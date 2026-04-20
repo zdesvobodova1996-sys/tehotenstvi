@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Těhotenství – Výsledek kvízu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink:#ed5891;--pink-light:#fce8f3;--pink-pale:#fff5fa;--pink-deep:#c4356d;
+  --dark:#2a1a22;--muted:#7a5a6a;--border:#f0c8de;--white:#ffffff;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--pink-pale);color:var(--dark);line-height:1.7;font-size:16px;}
+
+.hero{background:var(--white);border-bottom:1px solid var(--border);padding:3rem 1.5rem 2.5rem;text-align:center;}
+.quiz-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);background:var(--pink-light);border:1px solid var(--border);padding:6px 20px;border-radius:100px;margin-bottom:2rem;}
+.hero-result-label{font-size:13px;color:var(--muted);letter-spacing:.05em;margin-bottom:.25rem;}
+.hero-title{font-family:var(--serif);font-size:clamp(38px,7vw,68px);font-weight:300;color:var(--dark);line-height:1.05;margin-bottom:1.25rem;letter-spacing:-.02em;}
+.hero-title em{font-style:italic;color:var(--pink);}
+.hero-subtitle{font-size:clamp(16px,2.5vw,19px);font-weight:300;color:var(--muted);max-width:520px;margin:0 auto;}
+
+.ornament{display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:2rem;}
+.ornament-line{width:60px;height:1px;background:var(--border);}
+.ornament-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);opacity:.6;}
+
+.section{max-width:680px;margin:0 auto;padding:3rem 1.5rem;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:.75rem;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,5vw,42px);font-weight:300;color:var(--dark);line-height:1.15;margin-bottom:1.5rem;}
+.section-title em{font-style:italic;color:var(--pink);}
+.prose{font-size:16px;color:#4a3040;line-height:1.8;margin-bottom:1.25rem;}
+
+.video-section{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 1.5rem;}
+.video-inner{max-width:680px;margin:0 auto;}
+.video-wrap{width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--border);background:#000;margin-top:2rem;}
+.video-wrap iframe{width:100%;height:100%;border:none;display:block;}
+
+.redo-box{background:var(--pink-light);border:1px solid var(--border);border-radius:24px;padding:2.5rem 2rem;margin:2rem 0;text-align:center;}
+.redo-title{font-family:var(--serif);font-size:clamp(22px,4vw,32px);font-weight:300;color:var(--dark);line-height:1.2;margin-bottom:1rem;}
+.redo-title em{font-style:italic;color:var(--pink);}
+.redo-text{font-size:15px;color:#4a3040;line-height:1.8;max-width:480px;margin:0 auto 1.75rem;}
+.cta-btn{display:inline-block;background:var(--pink);color:var(--white);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 40px;border-radius:100px;text-decoration:none;letter-spacing:.02em;border:none;cursor:pointer;transition:background .2s;}
+.cta-btn:hover{background:var(--pink-deep);}
+.cta-btn-light{display:inline-block;background:var(--white);color:var(--pink);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 40px;border-radius:100px;text-decoration:none;border:none;cursor:pointer;}
+.cta-btn-light:hover{opacity:.92;}
+
+.course-section{background:var(--white);border:1px solid var(--border);border-radius:24px;overflow:hidden;margin:2.5rem 0;}
+.course-header{background:var(--pink);padding:2.5rem 2rem 2rem;color:var(--white);text-align:center;}
+.course-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.85;margin-bottom:.75rem;}
+.course-title{font-family:var(--serif);font-size:clamp(26px,5vw,44px);font-weight:300;line-height:1.1;margin-bottom:.75rem;}
+.course-subtitle{font-size:15px;opacity:.85;font-style:italic;max-width:420px;margin:0 auto;}
+.course-body{padding:2rem;}
+.course-desc{font-size:16px;color:#4a3040;line-height:1.8;margin-bottom:1.5rem;}
+.benefits-list{list-style:none;margin-bottom:1.75rem;}
+.benefits-list li{font-size:15px;color:#4a3040;padding:.5rem 0 .5rem 1.4rem;position:relative;border-bottom:1px solid var(--pink-light);display:flex;align-items:center;}
+.benefits-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--pink);flex-shrink:0;}
+.course-cta-wrap{text-align:center;padding:.5rem 0;}
+.safety-badges{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;}
+.safety-badge{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.4rem;}
+.safety-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink);opacity:.5;flex-shrink:0;}
+
+.about-section{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 1.5rem;}
+.about-inner{max-width:680px;margin:0 auto;}
+.about-label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;}
+.about-name{font-family:var(--serif);font-size:clamp(28px,5vw,40px);font-weight:300;margin-bottom:.5rem;}
+.about-credentials{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:1.5rem;line-height:1.6;}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:2rem 0;}
+.testimonial{background:var(--pink-light);border-radius:16px;padding:1.25rem;border:1px solid var(--border);}
+.testimonial-text{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--dark);line-height:1.6;margin-bottom:.75rem;}
+.testimonial-author{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.05em;}
+
+.final-cta{background:var(--dark);color:var(--white);text-align:center;padding:4rem 1.5rem;}
+.final-cta-title{font-family:var(--serif);font-size:clamp(28px,5vw,48px);font-weight:300;line-height:1.15;margin-bottom:1rem;}
+.final-cta-title em{color:var(--pink);font-style:italic;}
+.final-cta-sub{font-size:15px;opacity:.65;max-width:480px;margin:0 auto 2.5rem;}
+.ps-text{font-size:13px;opacity:.5;margin-top:2rem;font-style:italic;max-width:480px;margin-left:auto;margin-right:auto;}
+
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);text-align:center;padding:1.5rem;color:rgba(255,255,255,.3);font-size:12px;}
+footer a{color:rgba(255,255,255,.4);text-decoration:none;}
+footer a:hover{color:var(--pink);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="quiz-badge">Výsledek tvého kvízu</div>
+  <p class="hero-result-label">Říkáš, že chceš být</p>
+  <h1 class="hero-title">Těhotná –<br><em>to je krásné.</em></h1>
+  <p class="hero-subtitle">Tenhle sen si zaslouží tu nejlepší přípravu. Pusť si video – mám pro tebe zprávu.</p>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+  <div class="video-inner">
+    <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+    <p class="section-label" style="text-align:center;">Zpráva pro tebe</p>
+    <h2 class="section-title" style="text-align:center;">Nejdřív si pusť<br><em>toto video</em></h2>
+    <div class="video-wrap">
+      <iframe
+        src="https://drive.google.com/file/d/1kkuoTA5dGvvK14HcHazd868gOJjhO-gL/preview?autoplay=1"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- REDO QUIZ -->
+<div class="section">
+  <div class="redo-box">
+    <h2 class="redo-title">Udělej si kvíz<br><em>ještě jednou</em></h2>
+    <p class="redo-text">Tentokrát nezaškrtávej, že chceš být těhotná. Může se totiž ukázat hormonální nerovnováha, která by ti na cestě k těhotenství mohla stát v cestě – a o které zatím nevíš. Čím dřív ji odhalíme, tím lépe.</p>
+    <a href="https://zdenka-svobodova.involve.me/kviz" target="_blank" class="cta-btn">Zpět ke kvízu</a>
+  </div>
+</div>
+
+<!-- KURZ -->
+<div style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div class="section">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Pro tebe</p>
+  <h2 class="section-title">Připrav tělo<br>na <em>Mateřskou Alchymii</em></h2>
+  <p class="prose">Těhotenství začíná dávno před početím. Tělo, které je v rovnováze – hormonálně, výživově, nervově – vytváří to nejlepší prostředí pro nový život. A přesně o tom je Mateřská Alchymie.</p>
+
+  <div class="course-section">
+    <div class="course-header">
+      <p class="course-eyebrow">Online kurz</p>
+      <h3 class="course-title">Mateřská<br>Alchymie</h3>
+      <p class="course-subtitle">Připrav tělo, mysl i duši na jedno z největších dobrodružství života.</p>
+    </div>
+    <div class="course-body">
+      <p class="course-desc">Kurz pro ženy, které touží po těhotenství a chtějí pro něj vytvořit ty nejlepší podmínky. Jemně, vědomě a s respektem k ženské přirozenosti.</p>
+      <ul class="benefits-list">
+        <li>Pochopíš, jak cyklus a hormony ovlivňují plodnost</li>
+        <li>Naučíš se, jak tělo výživou a životním stylem připravit</li>
+        <li>Zjistíš, co sledovat a kdy – bez zbytečného stresu</li>
+        <li>Propojíš se se svým tělem na hlubší úrovni</li>
+        <li>Budeš připravená – tělem i duší</li>
+      </ul>
+      <div class="course-cta-wrap">
+        <a href="https://zdesvobodova1996-sys.github.io/matarska-alchymie/" target="_blank" class="cta-btn">Chci Mateřskou Alchymii</a>
+        <div class="safety-badges">
+          <span class="safety-badge">Online kurz</span>
+          <span class="safety-badge">Vlastním tempem</span>
+          <span class="safety-badge">Okamžitý přístup</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- O MNĚ -->
+<section class="about-section">
+  <div class="about-inner">
+    <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+    <p class="about-label">Kdo tě tím provede</p>
+    <h2 class="about-name">Zdeňka Svobodová</h2>
+    <p class="about-credentials">Holistická koučka pro hormonální zdraví · Psychoneuroimunologie (IMH-C)<br>Certifikovaná brain-based koučka (ICF) · Poradkyně pro symptotermální metodu</p>
+    <p class="prose">Kombinuju vědu, ženskou cykličnost, výživu a praxi. Věci vysvětluju jednoduše – aby ses ve svém těle konečně vyznala.</p>
+    <p class="prose">Mám za sebou 200+ individuálních koučinků a vlastní zkušenost po vysazení hormonální antikoncepce. Vím, jak důležitá je příprava – a jak moc se vyplatí.</p>
+    <p class="prose" style="font-style:italic;color:var(--pink);">Neřeším jen symptomy. Jdu po tom, z čeho vznikají.</p>
+    <div class="testimonials">
+      <div class="testimonial"><p class="testimonial-text">„Srovnání cyklu a spánku. Výrazně snížená bolestivost při menstruaci. Je to ohromná změna."</p><p class="testimonial-author">— Barbora K.</p></div>
+      <div class="testimonial"><p class="testimonial-text">„Mírnější příznaky PMS, větší kontrola nad emocemi a chutěmi. Méně bolestivá menstruace."</p><p class="testimonial-author">— Alena B.</p></div>
+      <div class="testimonial"><p class="testimonial-text">„Špinění před ms se zkrátilo max na 2 dny, cítím mnohem víc energie po celý měsíc."</p><p class="testimonial-author">— Adéla K.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="final-cta-title">Každý nový život<br>začíná <em>připraveným tělem.</em></h2>
+  <p class="final-cta-sub">Dej svému snu ten nejlepší základ. Jsem tady, aby tato cesta byla vědomá, jemná a plná důvěry ve své tělo.</p>
+  <a href="https://zdesvobodova1996-sys.github.io/matarska-alchymie/" target="_blank" class="cta-btn-light">Podívat se na Mateřskou Alchymii</a>
+  <p class="ps-text">P.S. Těhotenství začíná dávno před početím. Čím dřív začneš, tím krásnější ta cesta bude.</p>
+</section>
+
+<footer>
+  © 2025 Ženská Cykličnost · Všechna práva vyhrazena ·
+  <a href="#">Ochrana osobních údajů</a> · <a href="#">Obchodní podmínky</a> · <a href="#">Kontakt</a>
+</footer>
+
+</body>
+</html>
